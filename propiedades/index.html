@@ -58,8 +58,8 @@
       if(!sm){
         if(hasHab) f.push(ic(I.bed,17)+n(p.habitaciones,'habitación','habitaciones'));
         if(p.banos!=null) f.push(ic(I.bath,17)+n(p.banos,'baño','baños'));
-        if(!hasHab&&p.construccion!=null) f.push(ic(I.cons,17)+'Construcción '+m2(p.construccion));
-        if(!hasHab&&p.lote!=null) f.push(ic(I.lote,17)+'Lote '+m2(p.lote));
+        if(!hasHab&&p.construccion>0) f.push(ic(I.cons,17)+'Construcción '+m2(p.construccion));
+        if(!hasHab&&p.lote>0) f.push(ic(I.lote,17)+'Lote '+m2(p.lote));
         if(p.parqueos>0) f.push(ic(I.car,17)+n(p.parqueos,'parqueo','parqueos'));
       }
       return '<a class="card'+(sm?' sm':'')+'" href="'+esc(p.url)+'">'
@@ -81,7 +81,7 @@
       return fetch('https://api.github.com/repos/mhfinancecr/mh-fichas/contents/',{headers:{'Accept':'application/vnd.github+json'}}).then(function(r){ return r.json(); }).then(function(items){
         var dirs=(items||[]).filter(function(x){ return x.type==='dir'&&!/^[._]/.test(x.name)&&!/-c$/.test(x.name)&&!/^(propiedades|img|assets)$/.test(x.name); });
         return Promise.all(dirs.map(function(d){ return fetch('/'+d.name+'/index.html').then(function(r){ return r.ok?r.text():''; }).then(function(t){
-          if(!t||/name="mh-estado"/.test(t)) return null;
+          if(!t||new RegExp('name="mh-'+'estado"').test(t)) return null;
           var m=t.match(/<script type="application\/json" id="mh-data">([\s\S]*?)<\/script>/); if(!m) return null;
           var j; try{ j=JSON.parse(m[1]); }catch(e){ return null; }
           var og=(t.match(/property="og:image" content="([^"]+)"/)||[])[1]||'';
