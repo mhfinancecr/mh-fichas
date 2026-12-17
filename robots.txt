@@ -3,5 +3,6 @@ Allow: /
 # Versiones sin contacto para corredores: no salen en buscadores
 Disallow: /*-c/
 Disallow: /sync.dat
+Disallow: /propiedades.json
 
 Sitemap: https://www.mhfinancecr.com/sitemap.xml

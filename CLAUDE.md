@@ -1,8 +1,13 @@
 # Fichas web y catálogo (repositorio mh-fichas)
 
-Sitio público de MH Finance Costa Rica en https://mhfinancecr.github.io/mh-fichas/ (GitHub Pages). **Todo lo que está aquí es público.**
+Sitio público de MH Finance Costa Rica en https://www.mhfinancecr.com/ (GitHub Pages, CNAME). Desde el 17 dic 2026 es la página web oficial (diseño aprobado en Claude Design, paquete MH-web-entrega). **Todo lo que está aquí es público.**
 
 ## Qué hay
+- `index.html`: **inicio** (portada con carrusel de `img/carrusel/`, buscador, destacadas, categorías, servicios, propietarios, sobre mí). Destacadas: venta = 3 de mayor precio; alquiler = 3 de mayor renta (USD con `TC = 505`); sin precio no entran.
+- `propiedades/index.html`: **catálogo** con filtros (op, uso, zona, orden) y parámetros `?op= ?uso= ?zona= ?max=(USD) ?orden=`.
+- `propiedades.json`: índice `{v:1, actualizado, items:[mh-data + slug + img]}` de las fichas activas «Con mis datos». Lo leen el inicio, el catálogo y «Otras propiedades» de cada ficha; si falta, revisan las carpetas con la API. **Lo mantiene MH Portadas** (al publicar, retirar o cerrar).
+- Inicio y catálogo comparten el mismo código que las fichas (`MHWEB` en MH Portadas: encabezado, pie, tarjetas, `fichaPage`, `noDispPage`). Si se cambia el diseño, cambiarlo en los dos lados.
+- Lo de abajo («catálogo» viejo) ya no aplica: quedó como referencia de reglas.
 - `index.html`: catálogo «Propiedades disponibles». Lista las carpetas del repositorio con la API de GitHub, lee cada ficha y arma las tarjetas con filtros Todas / En venta / En alquiler.
   - No muestra carpetas que terminan en `-c` (versión para corredores).
   - No muestra fichas con `<meta name="mh-estado">` (retiradas desde MH Portadas) ni las que tienen etiqueta VENDIDO/ALQUILADO.
