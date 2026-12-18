@@ -24,4 +24,4 @@ Sitio público de MH Finance Costa Rica en https://www.mhfinancecr.com/ (GitHub 
 - El usuario escribe en español de Costa Rica (voseo) y no es programador: explicar en palabras simples.
 
 ## Google Analytics
-- El inicio y el catálogo llevan al principio del `<head>` la etiqueta de Google `GTM-M2FTJSJR` con los eventos `clic_whatsapp`, `clic_correo` y `clic_llamada` (mismo bloque `GA_TAG` de MH Portadas). Si se reconstruyen esas páginas, conservarlo. Las fichas `-c` no llevan etiqueta.
+- El inicio y el catálogo llevan al principio del `<head>` Google Analytics 4 `G-7HG6DTGF34` (gtag.js, sin Tag Manager, desde 17 dic 2026) con los eventos `clic_whatsapp`, `clic_correo` y `clic_llamada` (mismo bloque `GA_TAG` de MH Portadas). Si se reconstruyen esas páginas, conservarlo. Las fichas `-c` no llevan etiqueta.
