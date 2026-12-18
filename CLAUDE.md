@@ -22,3 +22,6 @@ Sitio público de MH Finance Costa Rica en https://www.mhfinancecr.com/ (GitHub 
 - Solo `index.html` (catálogo) se edita aquí; el resto lo maneja MH Portadas.
 - Probar el catálogo en navegador antes de publicar; publicar en `main` con un mensaje claro en español.
 - El usuario escribe en español de Costa Rica (voseo) y no es programador: explicar en palabras simples.
+
+## Google Analytics
+- El inicio y el catálogo llevan al principio del `<head>` la etiqueta de Google `GTM-M2FTJSJR` con los eventos `clic_whatsapp`, `clic_correo` y `clic_llamada` (mismo bloque `GA_TAG` de MH Portadas). Si se reconstruyen esas páginas, conservarlo. Las fichas `-c` no llevan etiqueta.
