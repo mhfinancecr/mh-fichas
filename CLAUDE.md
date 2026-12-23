@@ -28,9 +28,10 @@ Sitio público de MH Finance Costa Rica en https://www.mhfinancecr.com/ (GitHub 
 
 ## Formulario para propietarios (inicio, desde 23 dic 2026)
 - Sección `#propietarios` del inicio: botón rojo «Quiero vender o alquilar mi propiedad» (`[data-pr]`) abre el formulario `#prm`/`#prf` (mismas clases `.svm/.svb/.sbt` que «Solicitar visita»: en celular sube desde abajo, en computadora centrado). Debajo, «Escribirme por WhatsApp» (translúcido) y «O escríbame a mario.herrera@mhfinancecr.com» (mailto). Si la dirección termina en `#propietario`, el formulario se abre solo.
-- **No publica nada**: arma el mensaje y abre `https://wa.me/50660401917?text=…`. La página no guarda nada.
+- El enlace «mario.herrera@mhfinancecr.com» también abre el formulario (`data-pr`; el mailto queda de respaldo).
+- **No publica nada**: dos botones de envío (`data-via`): «Enviar por WhatsApp» abre `https://wa.me/50660401917?text=…` con el formato fijo de abajo; «Enviar por correo» abre `mailto:mario.herrera@mhfinancecr.com` con asunto «Solicitud de propietario: {Venta|Alquiler} · {tipo} · {zona}» y el mismo contenido en texto simple (líneas «- Nombre:», «- Operación:», «- Tipo:», «- Zona:», «- Precio esperado:», «- Disponible:», cierre «(Solicitud de propietario enviada desde www.mhfinancecr.com)»). La página no guarda nada.
 - Campos: nombre*, qué desea hacer* (Vender/Alquilar), tipo* (Casa, Apartamento, Casa en condominio, Lote, Local comercial, Oficina, Bodega, Otro), zona*, moneda ($/₡) y precio (opcional; etiqueta «Alquiler mensual esperado» si es alquiler), disponibilidad (Ya está disponible / En 1 mes / En 2 o 3 meses / Más adelante).
-- Eventos GA: `abrir_solicitud_propietario` {pagina} y `solicitud_propietario` {operacion: venta|alquiler, tipo}. Sin datos personales.
+- Eventos GA: `abrir_solicitud_propietario` {pagina} y `solicitud_propietario` {operacion: venta|alquiler, tipo, canal: whatsapp|correo}. Sin datos personales.
 - El código vive en el armador fuera del repo (`blk_prop.html` + `propietario_patch.py`): si se reconstruye el inicio, conservarlo.
 - **Formato FIJO del mensaje** (lo leerá MH Gestión; no cambiarlo sin actualizar Gestión). Solo símbolos BMP (♦️ = U+2666 U+FE0F, ━ = U+2501): los emojis de 4 bytes se dañan en WhatsApp de Mac.
 ```
