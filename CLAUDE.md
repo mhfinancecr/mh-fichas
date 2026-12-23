@@ -25,3 +25,28 @@ Sitio público de MH Finance Costa Rica en https://www.mhfinancecr.com/ (GitHub 
 
 ## Google Analytics
 - El inicio y el catálogo llevan al principio del `<head>` Google Analytics 4 `G-7HG6DTGF34` (gtag.js, sin Tag Manager, desde 17 dic 2026) con los eventos `clic_whatsapp`, `clic_correo` y `clic_llamada` (mismo bloque `GA_TAG` de MH Portadas). Si se reconstruyen esas páginas, conservarlo. Las fichas `-c` no llevan etiqueta.
+
+## Formulario para propietarios (inicio, desde 23 dic 2026)
+- Sección `#propietarios` del inicio: botón rojo «Quiero vender o alquilar mi propiedad» (`[data-pr]`) abre el formulario `#prm`/`#prf` (mismas clases `.svm/.svb/.sbt` que «Solicitar visita»: en celular sube desde abajo, en computadora centrado). Debajo, «Escribirme por WhatsApp» (translúcido) y «O escríbame a mario.herrera@mhfinancecr.com» (mailto). Si la dirección termina en `#propietario`, el formulario se abre solo.
+- **No publica nada**: arma el mensaje y abre `https://wa.me/50660401917?text=…`. La página no guarda nada.
+- Campos: nombre*, qué desea hacer* (Vender/Alquilar), tipo* (Casa, Apartamento, Casa en condominio, Lote, Local comercial, Oficina, Bodega, Otro), zona*, moneda ($/₡) y precio (opcional; etiqueta «Alquiler mensual esperado» si es alquiler), disponibilidad (Ya está disponible / En 1 mes / En 2 o 3 meses / Más adelante).
+- Eventos GA: `abrir_solicitud_propietario` {pagina} y `solicitud_propietario` {operacion: venta|alquiler, tipo}. Sin datos personales.
+- El código vive en el armador fuera del repo (`blk_prop.html` + `propietario_patch.py`): si se reconstruye el inicio, conservarlo.
+- **Formato FIJO del mensaje** (lo leerá MH Gestión; no cambiarlo sin actualizar Gestión). Solo símbolos BMP (♦️ = U+2666 U+FE0F, ━ = U+2501): los emojis de 4 bytes se dañan en WhatsApp de Mac.
+```
+*MH FINANCE COSTA RICA*
+_Solicitud de propietario_
+━━━━━━━━━━━━━━━
+
+Hola Mario, quiero *{vender|alquilar}* mi propiedad. Le comparto los datos:
+
+♦️ *Nombre:* {nombre}
+♦️ *Operación:* {Venta|Alquiler}
+♦️ *Tipo:* {tipo}
+♦️ *Zona:* {zona}
+♦️ *Precio esperado:* {$|₡}{monto con puntos de miles}{« al mes» si es alquiler} | Por definir
+♦️ *Disponible:* {opción}
+
+━━━━━━━━━━━━━━━
+_Enviado desde www.mhfinancecr.com_
+```
