@@ -6,7 +6,8 @@ Sitio público de MH Finance Costa Rica en https://www.mhfinancecr.com/ (GitHub 
 - `index.html`: **inicio** (portada con carrusel de `img/carrusel/`, buscador, destacadas, categorías, servicios, propietarios, sobre mí). Destacadas: venta = 3 de mayor precio; alquiler = 3 de mayor renta (USD con `TC = 505`); sin precio no entran.
 - `propiedades/index.html`: **catálogo** con filtros (op, uso, zona, orden) y parámetros `?op= ?uso= ?zona= ?max=(USD) ?orden=`.
 - `propiedades.json`: índice `{v:1, actualizado, items:[mh-data + slug + img]}` de las fichas activas «Con mis datos». Lo leen el inicio, el catálogo y «Otras propiedades» de cada ficha; si falta, revisan las carpetas con la API. **Lo mantiene MH Portadas** (al publicar, retirar o cerrar).
-- `colocadas.json` (desde 23 dic 2026): `{v:1,actualizado,items:[{slug,op,uso,tipo,zona,img,fecha}]}` con los negocios cerrados de los últimos 60 días. **Lo mantiene MH Portadas** (2.7; ver «Colocadas y reactivar» en su CLAUDE.md). Lo lee la sección `#colocadas` del inicio (hasta 6, foto en blanco y negro, sin precio); si no hay ninguna, la sección no aparece. Si se reconstruye el inicio, conservar la sección y su código.
+- `colocadas.json` (desde 23 dic 2026): `{v:1,actualizado,items:[{slug,op,uso,tipo,zona,habitaciones,banos,parqueos,construccion,img,fecha}]}` con todos los negocios cerrados, sin vencimiento. **Lo mantiene MH Portadas** (ver «Colocadas y reactivar» en su CLAUDE.md). Lo leen la sección `#colocadas` del inicio (6 últimas; si no hay ninguna, no aparece; «Ver todas» desde 4) y `colocadas/index.html`. Si se reconstruye el inicio, conservar la sección y su código.
+- `colocadas/index.html`: página «Propiedades colocadas» (filtro Todas / Vendidas / Alquiladas, foto en blanco y negro, tipo, zona y año; sin precio, dirección ni nombre). El enlace del menú aparece solo con 4 o más (`COLO_NAV`, el mismo código en inicio, catálogo, esta página y las fichas nuevas).
 - Inicio y catálogo comparten el mismo código que las fichas (`MHWEB` en MH Portadas: encabezado, pie, tarjetas, `fichaPage`, `noDispPage`). Si se cambia el diseño, cambiarlo en los dos lados.
 - Lo de abajo («catálogo» viejo) ya no aplica: quedó como referencia de reglas.
 - `index.html`: catálogo «Propiedades disponibles». Lista las carpetas del repositorio con la API de GitHub, lee cada ficha y arma las tarjetas con filtros Todas / En venta / En alquiler.
@@ -20,7 +21,7 @@ Sitio público de MH Finance Costa Rica en https://www.mhfinancecr.com/ (GitHub 
 - `.nojekyll`: necesario para GitHub Pages.
 
 ## Cómo trabajar
-- Solo `index.html` (catálogo) se edita aquí; el resto lo maneja MH Portadas.
+- Solo `index.html`, `propiedades/index.html` y `colocadas/index.html` se editan aquí; el resto lo maneja MH Portadas.
 - Probar el catálogo en navegador antes de publicar; publicar en `main` con un mensaje claro en español.
 - El usuario escribe en español de Costa Rica (voseo) y no es programador: explicar en palabras simples.
 
