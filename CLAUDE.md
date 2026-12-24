@@ -59,3 +59,8 @@ _Enviado desde_ https://www.mhfinancecr.com/{vender|alquilar}/
 - Sección `#busco` en el inicio (después de las categorías), al final del catálogo y al final de `/colocadas/`: botones `[data-busco=comprar|alquilar]` que abren el formulario, y enlace a «Vendidas y alquiladas». Conservarla si se reconstruyen esas páginas, junto con `<script src="/busco.js" defer>`.
 - `busco.js` lo genera `MHWEB.buscoJS()` de MH Portadas: no editarlo a mano.
 - `busco-comprar/` y `busco-alquilar/`: páginas solo para la vista previa del mensaje en WhatsApp; al abrirlas llevan a `/#busco-comprar` o `/#busco-alquilar`, que abre el formulario. Eventos GA: `abrir_busqueda`, `solicitud_busqueda` {operacion, tipo}. La página no guarda nada.
+
+## Filtros, datos para Google y opiniones (desde 24 dic 2026)
+- Catálogo: filtros «Habitaciones» (`?hab=1..5`) y «Precio máximo» (`?max=` en USD; lista `TOP` por operación, con el equivalente en colones según `TC`; se activa al elegir venta o alquiler). «Quitar filtros» (`#f-lim`). La lista de precios del buscador del inicio es la misma.
+- Datos para Google (schema.org, JSON-LD): en cada ficha activa «Con mis datos» justo después del `canonical` (lo genera `MHWEB.ldFicha` de MH Portadas) y en el inicio (`ldNegocio` + sitio). Nunca en las `-c`. Sin dirección de Mario. No poner ahí las opiniones (Google no lo permite para el propio negocio).
+- `opiniones.json` = `{v:1,actualizado,items:[{id,nombre,rol,zona,fecha:'AAAA-MM',texto}]}`: lo escribe MH Portadas (Ajustes → Opiniones de clientes). Sección `#opiniones` del inicio, antes de «Sobre mí»; sin opiniones no aparece. **Solo reales y con permiso del cliente; nunca inventar ejemplos.**
