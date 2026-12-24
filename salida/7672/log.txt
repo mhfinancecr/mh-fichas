@@ -1,0 +1,7 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/runner/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+[0;93m2026-12-24 20:24:44.773984602 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+   7672 fotos 10 con muebles 0 cuartos [] → {'7.jpg': ('sala', 0.33)}
+    ['sofa', 'alfombra', 'centro', 'planta', 'cuadros'] brillo 1.15 luces ['techo', 'ventana'] ['MUEBLES 124', 'SOMBRAS 151']
+muebles: condominio-en-guachipelin-escazu-san-jose-7672 estilo 2 [['mxrziir4-7.jpg', 'sala']] 195 s
