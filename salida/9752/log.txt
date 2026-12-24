@@ -1,0 +1,9 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/runner/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+[0;93m2026-12-24 20:24:33.265422576 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+   9752 fotos 19 con muebles 0 cuartos [[6], [13, 14, 15]] → {'6.jpg': ('individual', 0.32), '15.jpg': ('cuarto', 0.36), '1.jpg': ('sala', 0.63)}
+    ['cama', 'mesita1', 'mesita2', 'alfombra', 'cuadros', 'planta'] brillo 0.63 luces ['foco'] ['MUEBLES 30', 'SOMBRAS 39']
+    ['cama', 'mesita1', 'alfombra', 'cuadros', 'planta'] brillo 0.00 luces ['techo'] ['MUEBLES 59', 'SOMBRAS 81']
+    ['sofa', 'alfombra', 'centro', 'sillon', 'lampara', 'mesa', 'silla1', 'silla2', 'silla3', 'silla4', 'planta'] brillo 0.36 luces ['foco', 'foco', 'foco'] ['MUEBLES 44', 'SOMBRAS 73']
+muebles: cipreses-de-granadilla-granadilla-curridabat-san-9752 estilo 3 [['mxsml0aq-6.jpg', 'individual'], ['mxsml0aq-15.jpg', 'cuarto'], ['mxsml0aq-1.jpg', 'sala']] 250 s
