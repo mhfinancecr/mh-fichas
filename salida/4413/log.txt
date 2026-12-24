@@ -1,0 +1,11 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/runner/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+[0;93m2026-12-24 20:40:05.763676738 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+   4413 fotos 17 con muebles 0 cuartos [[7, 8], [13], [16]] → {'7.jpg': ('individual', 0.54), '13.jpg': ('oficina', 0.33), '16.jpg': ('cuarto', 0.29), '14.jpg': ('sala', 0.54), '2.jpg': ('cocina', 0.23)}
+    ['cama', 'mesita1', 'mesita2', 'alfombra', 'planta'] brillo 0.00 luces ['techo'] ['MUEBLES 134', 'SOMBRAS 215']
+    ['escritorio', 'sillae', 'cuadros', 'alfombra', 'sillon'] brillo 0.00 luces ['techo'] ['MUEBLES 91', 'SOMBRAS 158']
+    ['cama', 'mesita1', 'cuadros', 'planta'] brillo 1.15 luces ['techo'] ['MUEBLES 85', 'SOMBRAS 134']
+    ['sofa', 'centro', 'mesa', 'silla1', 'silla2'] brillo 0.59 luces ['techo'] ['MUEBLES 83', 'SOMBRAS 126']
+    ['refri', 'estufa'] brillo 1.01 luces ['techo'] ['MUEBLES 54', 'SOMBRAS 73']
+muebles: condominio-jardin-del-cerro-la-trinidad-moravia-4413 estilo 3 [['mxrzn2ww-7.jpg', 'individual'], ['mxrzn2ww-13.jpg', 'oficina'], ['mxrzn2ww-16.jpg', 'cuarto'], ['mxrzn2ww-14.jpg', 'sala'], ['mxrzn2ww-2.jpg', 'cocina']] 813 s
