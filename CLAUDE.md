@@ -51,5 +51,6 @@ Hola Mario, quiero *{vender|alquilar}* mi propiedad. Le comparto los datos:
 • *Disponible:* {opción}
 
 ━━━━━━━━━━━━━━━
-_Enviado desde www.mhfinancecr.com_
+_Enviado desde_ https://www.mhfinancecr.com/{vender|alquilar}/
 ```
+- `vender/` y `alquilar/` (desde 24 dic 2026): páginas solo para la vista previa del mensaje (portada «Quiero vender/alquilar mi propiedad», `portada.jpg`); al abrirlas llevan al formulario `/#propietario`. No son fichas ni salen en el catálogo. El enlace va fuera de la cursiva para que el guion bajo no lo dañe.
