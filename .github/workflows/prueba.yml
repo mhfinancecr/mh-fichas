@@ -1,0 +1,23 @@
+name: Prueba de muebles
+on: { push: { branches: [prueba-muebles], paths: ['.github/workflows/prueba.yml'] } }
+permissions: { contents: write }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { s: ['9460@1','4764@2','6791@2','9752@3','5748@1','0702@3','9432@1','7672@2','4413@3'] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: fichas, ref: prueba-muebles }
+      - uses: actions/checkout@v4
+        with: { repository: mhfinancecr/mh-portadas, ref: prueba-muebles, path: portadas, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: actions/cache@v4
+        with: { path: modelos, key: modelos-v1 }
+      - run: bash portadas/muebles/instala.sh "$PWD/modelos"
+      - run: python portadas/muebles/muebles.py fichas --solo '${{ matrix.s }}' --probar "$PWD/sal" 2>&1 | tee log.txt
+        env: { MODELOS: "${{ github.workspace }}/modelos" }
+      - if: always()
+        run: |
+          cd fichas; git config user.name prueba; git config user.email actions@users.noreply.github.com; S=$(echo '${{ matrix.s }}' | cut -c1-4); mkdir -p salida/$S; cp ../log.txt salida/$S/ || true; find ../sal -name 'fija-*.jpg' -exec cp {} salida/$S/ \; || true; git add salida; git commit -qm "salida $S"; for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin prueba-muebles && git push -q origin HEAD:prueba-muebles && break; sleep $((RANDOM%12+3)); done
