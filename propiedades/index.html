@@ -6,7 +6,7 @@
   var zsel = document.getElementById('f-zona'), osel = document.getElementById('f-ord'), chip = document.getElementById('f-max');
   function segs() {
     ['op', 'uso'].forEach(function (k) { document.querySelectorAll('#f-' + k + ' button').forEach(function (b) { var on = b.getAttribute('data-v') === s[k]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); });
-    document.querySelectorAll('.hd-nav a').forEach(function (a) { var c = /uso=comercial/.test(a.getAttribute('href')); a.classList.toggle('on', c ? s.uso === 'comercial' : s.uso !== 'comercial'); });
+    document.querySelectorAll('.hd-nav a').forEach(function (a) { var h = a.getAttribute('href'), c = /uso=comercial/.test(h); a.classList.toggle('on', c ? s.uso === 'comercial' : h === '/propiedades/' && s.uso !== 'comercial'); });
     chip.style.display = s.max ? 'inline-flex' : 'none';
     chip.innerHTML = s.max ? 'Hasta $' + String(s.max).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (s.op === 'alquiler' ? ' / mes' : '') + ' <span aria-hidden="true" style="color:#B3132E;font-size:16px">×</span>' : '';
   }
@@ -66,7 +66,7 @@
       }
       return '<a class="card'+(sm?' sm':'')+'" href="'+esc(p.url)+'">'
         +'<img class="cimg" src="'+esc(p.img)+'" alt="'+esc(p.titulo)+'" loading="lazy" decoding="async"><div class="cgr"></div>'
-        +'<div class="ctg"><span class="t-op">'+(p.op==='venta'?'En venta':'En alquiler')+'</span>'+(p.etiqueta&&!sm?'<span class="t-et">'+esc(p.etiqueta)+'</span>':'')+'</div>'
+        +'<div class="ctg"><span class="t-op">'+(p.tipo?esc(p.tipo)+' en ':'En ')+(p.op==='venta'?'venta':'alquiler')+'</span>'+(p.etiqueta&&!sm?'<span class="t-et">'+esc(p.etiqueta)+'</span>':'')+'</div>'
         +'<div class="cb"><p class="cp">'+esc(p.precioTexto||'Consultar')+'<span>'+(p.periodo==='mes'&&p.precioTexto?' / mes':'')+'</span></p><h3>'+esc(p.titulo)+'</h3>'+(sm?'':'<i class="rl"></i>')
         +(sm?'<p class="cl">'+esc(locOf(p))+'</p>':'<p class="cl">'+ic(I.pin,15,2).replace('</svg>','<circle cx="12" cy="9.5" r="2.5"/></svg>').replace('stroke="#FFFFFF"','stroke="#FF4D61"')+esc(locOf(p))+'</p>')
         +(f.length?'<div class="cf">'+f.map(function(x){ return '<span role="img" aria-label="'+x.t+'" title="'+x.t+'">'+x.h+'</span>'; }).join('')+'</div>':'')
