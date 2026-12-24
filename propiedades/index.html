@@ -5,11 +5,13 @@
   if (['recientes', 'asc', 'desc'].indexOf(s.ord) < 0) s.ord = 'recientes';
   var zsel = document.getElementById('f-zona'), osel = document.getElementById('f-ord'), chip = document.getElementById('f-lim'), hsel = document.getElementById('f-hab'), psel = document.getElementById('f-pre');
   var TOP = { venta: [100000, 150000, 250000, 400000, 600000, 1000000], alquiler: [500, 800, 1200, 2000, 3000] };
-  // Precio máximo en dólares con su equivalente en colones (mismo tipo de cambio de las tarjetas). Sin operación elegida no se puede comparar venta con alquiler
+  // Precio máximo en dólares con su equivalente en colones (mismo tipo de cambio de las tarjetas). Venta y alquiler no se comparan entre sí
   function miles(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function opPre(n, pre, mes) { var k = n * M.TC; return '<option value="' + pre + n + '">$' + miles(n) + mes + ' (₡' + (k >= 1e6 ? (k < 1e7 ? String(Math.round(k / 1e5) / 10).replace('.', ',') : miles(Math.round(k / 1e6))) + (Math.round(k / 1e5) === 10 ? ' millón' : ' millones') : miles(Math.round(k / 1000)) + ' mil') + ')</option>'; }
+  // Con «Todas», la lista sale en dos grupos y al escoger un precio se marca sola la operación
   function precios() { var l = (TOP[s.op] || []).slice(); if (s.max && l.indexOf(s.max) < 0) { l.push(s.max); l.sort(function (a, b) { return a - b; }); }
-    psel.innerHTML = (s.op === 'todas' && !s.max ? '<option value="0">Elija venta o alquiler</option>' : '<option value="0">Sin límite</option>') + l.map(function (n) { var k = n * M.TC; return '<option value="' + n + '">$' + miles(n) + ' (₡' + (k >= 1e6 ? (k < 1e7 ? String(Math.round(k / 1e5) / 10).replace('.', ',') : miles(Math.round(k / 1e6))) + (Math.round(k / 1e5) === 10 ? ' millón' : ' millones') : miles(Math.round(k / 1000)) + ' mil') + ')</option>'; }).join('');
-    psel.disabled = s.op === 'todas' && !s.max; psel.value = String(s.max); hsel.value = String(s.hab); }
+    psel.innerHTML = '<option value="0">Sin límite</option>' + (s.op === 'todas' && !s.max ? [['alquiler', 'En alquiler, por mes'], ['venta', 'En venta']].map(function (g) { return '<optgroup label="' + g[1] + '">' + TOP[g[0]].map(function (n) { return opPre(n, g[0] + ':', ''); }).join('') + '</optgroup>'; }).join('') : l.map(function (n) { return opPre(n, '', ''); }).join(''));
+    psel.value = String(s.max); hsel.value = String(s.hab); }
   function segs() {
     ['op', 'uso'].forEach(function (k) { document.querySelectorAll('#f-' + k + ' button').forEach(function (b) { var on = b.getAttribute('data-v') === s[k]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); });
     document.querySelectorAll('.hd-nav a').forEach(function (a) { var h = a.getAttribute('href'), c = /uso=comercial/.test(h); a.classList.toggle('on', c ? s.uso === 'comercial' : h === '/propiedades/' && s.uso !== 'comercial'); });
@@ -33,7 +35,7 @@
   zsel.addEventListener('change', function () { s.zona = zsel.value; url(); render(); });
   osel.addEventListener('change', function () { s.ord = osel.value; url(); render(); });
   hsel.addEventListener('change', function () { s.hab = +hsel.value || 0; url(); render(); });
-  psel.addEventListener('change', function () { s.max = +psel.value || 0; url(); render(); });
+  psel.addEventListener('change', function () { var v = psel.value.split(':'); if (v.length > 1) s.op = v[0]; s.max = +v[v.length - 1] || 0; url(); render(); });
   chip.addEventListener('click', function () { s = { op: 'todas', uso: 'todas', zona: '', max: 0, hab: 0, ord: s.ord }; zsel.value = ''; url(); render(); });
   // el menú «Comercial» y «Propiedades» filtran sin recargar
   document.querySelectorAll('a[href^="' + R + 'propiedades/"]').forEach(function (a) { a.addEventListener('click', function (ev) {
