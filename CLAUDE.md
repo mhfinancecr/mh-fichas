@@ -72,3 +72,6 @@ _Enviado desde_ https://www.mhfinancecr.com/{vender|alquilar}/
 - Archivos: `slug/video/{video.mp4,portada.jpg}` y `videos.json` (`{v:1,items:{slug:{k,t,d,p}}}`; lo lee MH Portadas al publicar). No editarlos a mano. En las fichas, el bloque va entre `<!--mhv-->` y `<!--/mhv-->`.
 - Tarda cerca de 1 minuto por video, más 1 o 2 de preparación. `video.py` además pide la actualización de GitHub Pages por si no arranca sola. Cada video pesa de 6 a 11 MB: si el sitio se acerca a 1 GB (límite de GitHub Pages), subir `-crf` en `video.py`.
 - Solo datos públicos. Las `-c` no llevan video (muestra el teléfono de Mario).
+
+## Imágenes para compartir (desde 24 dic 2026)
+- Catálogo: `og-propiedades-2.jpg`. Vendidas y alquiladas: `og-colocadas.jpg` (fotos reales de cierres, en blanco y negro). Inicio: `og-inicio-3.jpg`. El Linktree (repo `qr`) lleva una de la misma familia. Si se cambia una, ponerle **nombre nuevo**: WhatsApp guarda la anterior.
