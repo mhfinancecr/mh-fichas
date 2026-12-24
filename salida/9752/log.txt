@@ -1,0 +1,8 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/runner/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+   9752 fotos 19 con muebles 0 cuartos [[6], [13, 14]] → {'6.jpg': ('cuarto', 0.44), '13.jpg': ('individual', 0.31), '12.jpg': ('sala', 0.61)}
+    ['cama', 'mesita1', 'mesita2', 'cuadros', 'planta'] brillo 0.63 luces ['foco'] ['MUEBLES 32', 'SOMBRAS 38']
+    ['cama', 'mesita1', 'alfombra', 'cuadros', 'planta'] brillo 0.00 luces ['techo'] ['MUEBLES 52', 'SOMBRAS 92']
+    ['sofa', 'alfombra', 'centro', 'mesa', 'silla1', 'silla2', 'silla3', 'silla4', 'planta'] brillo 1.15 luces ['foco', 'foco', 'foco'] ['MUEBLES 46', 'SOMBRAS 77']
+muebles: cipreses-de-granadilla-granadilla-curridabat-san-9752 estilo 3 [['mxsml0aq-6.jpg', 'cuarto'], ['mxsml0aq-13.jpg', 'individual'], ['mxsml0aq-12.jpg', 'sala']] 264 s
