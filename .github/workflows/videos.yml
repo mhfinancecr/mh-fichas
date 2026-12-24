@@ -1,4 +1,4 @@
-# Hace solo el video de cada ficha, lo pone de primero en ella, y otro para historias y estados. Explicación en CLAUDE.md («Video de cada ficha»).
+# Hace solo el video de cada ficha, lo pone de primero en ella, y otro para historias y estados. Explicación en CLAUDE.md («Video de cada ficha»). El de historias sale con más calidad (CAL_REDES).
 name: Videos de las fichas
 on:
   push:
