@@ -77,3 +77,6 @@ _Enviado desde_ https://www.mhfinancecr.com/{vender|alquilar}/
 ## Imágenes para compartir (desde 24 dic 2026)
 - Catálogo: `og-propiedades-2.jpg`. Vendidas y alquiladas: `og-colocadas.jpg` (fotos reales de cierres, en blanco y negro). Inicio: `og-inicio-3.jpg`. El Linktree (repo `qr`) lleva una de la misma familia. Si se cambia una, ponerle **nombre nuevo**: WhatsApp guarda la anterior.
 - `enlaces/` (desde 24 dic 2026): dirección para compartir el Linktree; solo da la vista previa (`portada.jpg`) y lleva a mhfinancecr.github.io/qr/. Se creó porque WhatsApp seguía mostrando la imagen vieja de la otra dirección. Los QR impresos no cambian.
+
+## Muestras con muebles (desde 24 dic 2026)
+- `.github/workflows/muebles.yml` prepara en las propiedades vacías una muestra con muebles virtuales (`slug/video/muebles.mp4`, `muebles.json`, `muestra-N.jpg`). **El video de la ficha solo la usa si Mario la aprobó** en MH Portadas (`muebles.json` de la raíz). Explicación completa en el CLAUDE.md de mh-portadas, «Lluvia de muebles». No editar esos archivos a mano.
