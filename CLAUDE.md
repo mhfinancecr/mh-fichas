@@ -68,6 +68,6 @@ _Enviado desde_ https://www.mhfinancecr.com/{vender|alquilar}/
 
 ## Video de cada ficha (desde 24 dic 2026)
 - `.github/workflows/videos.yml` corre cuando cambia `propiedades.json` (publicar, cambiar o cerrar una propiedad), cada madrugada y a mano («Run workflow»). Usa `video/video.py` de mh-portadas: hace el video que falta o cambió, lo pone de primero en la ficha y quita los de propiedades que ya no están.
-- Archivos: `slug/video/{video.mp4,portada.jpg,og.jpg}` y `videos.json` (`{v:1,items:{slug:{k,t,d,p}}}`; lo lee MH Portadas al publicar). No editarlos a mano. En las fichas, el bloque va entre `<!--mhv-->` y `<!--/mhv-->`.
+- Archivos: `slug/video/{video.mp4,portada.jpg}` y `videos.json` (`{v:1,items:{slug:{k,t,d,p}}}`; lo lee MH Portadas al publicar). No editarlos a mano. En las fichas, el bloque va entre `<!--mhv-->` y `<!--/mhv-->`.
 - Tarda cerca de 1 minuto por video, más 1 o 2 de preparación. `video.py` además pide la actualización de GitHub Pages por si no arranca sola. Cada video pesa de 6 a 11 MB: si el sitio se acerca a 1 GB (límite de GitHub Pages), subir `-crf` en `video.py`.
 - Solo datos públicos. Las `-c` no llevan video (muestra el teléfono de Mario).
