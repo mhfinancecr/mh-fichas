@@ -70,6 +70,7 @@ _Enviado desde_ https://www.mhfinancecr.com/{vender|alquilar}/
 - `.github/workflows/videos.yml` corre cuando cambia `propiedades.json` (publicar, cambiar o cerrar una propiedad), cada madrugada y a mano («Run workflow»). Usa `video/video.py` de mh-portadas: hace el video que falta o cambió, lo pone de primero en la ficha y quita los de propiedades que ya no están.
 - Si existe `slug/video/recorrido.json` (lo sube Mario desde MH Portadas junto con `recorrido.mp4`/`.webm`), el video se arma con ese recorrido en vez de las fotos. No borrarlos: hacen falta para rehacerlo si cambia el precio.
 - Archivos: `slug/video/{video.mp4,portada.jpg}` y `videos.json` (`{v:1,items:{slug:{k,t,d,p}}}`; lo lee MH Portadas al publicar). No editarlos a mano. En las fichas, el bloque va entre `<!--mhv-->` y `<!--/mhv-->`.
+- `slug/video/redes.mp4` (con `rk` y `rt` en `videos.json`): el de historias y reels, solo para que Mario lo descargue desde la app; no sale en la página.
 - Tarda cerca de 1 minuto por video, más 1 o 2 de preparación. `video.py` además pide la actualización de GitHub Pages por si no arranca sola. Cada video pesa de 6 a 11 MB: si el sitio se acerca a 1 GB (límite de GitHub Pages), subir `-crf` en `video.py`.
 - Solo datos públicos. Las `-c` no llevan video (muestra el teléfono de Mario).
 

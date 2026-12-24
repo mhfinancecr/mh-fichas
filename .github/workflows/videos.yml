@@ -1,4 +1,4 @@
-# Hace solo el video de cada ficha y lo pone de primero en ella. Explicación en CLAUDE.md («Video de cada ficha»).
+# Hace solo el video de cada ficha, lo pone de primero en ella, y otro para historias y reels. Explicación en CLAUDE.md («Video de cada ficha»).
 name: Videos de las fichas
 on:
   push:
