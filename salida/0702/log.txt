@@ -1,7 +1,0 @@
-Creating new Ultralytics Settings v0.0.8 file ✅ 
-View Ultralytics Settings with 'yolo settings' or at '/home/runner/.config/Ultralytics/settings.json'
-Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
-   0702 fotos 22 con muebles 1 cuartos [[10, 11, 12], [14, 15, 16]] → {'14.jpg': ('cuarto', 0.35), '5.jpg': ('sala', 0.8)}
-    ['cama', 'mesita1', 'alfombra', 'cuadros', 'planta'] brillo 0.52 luces ['foco'] ['MUEBLES 48', 'SOMBRAS 73']
-    ['sofa', 'alfombra', 'centro', 'tv', 'sillon', 'lampara', 'mesa', 'silla1', 'silla2', 'silla3', 'silla4', 'cuadros'] brillo 0.85 luces ['foco', 'foco', 'foco'] ['MUEBLES 61', 'SOMBRAS 100']
-muebles: cipreses-de-granadilla-granadilla-curridabat-san-0702 estilo 3 [['mxrzjeyi-14.jpg', 'cuarto'], ['mxrzjeyi-5.jpg', 'sala']] 250 s

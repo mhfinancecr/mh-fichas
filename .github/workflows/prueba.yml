@@ -1,4 +1,4 @@
-name: Prueba de muebles
+name: Prueba de muebles 2
 on: { push: { branches: [prueba-muebles], paths: ['.github/workflows/prueba.yml'] } }
 permissions: { contents: write }
 jobs:
