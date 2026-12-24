@@ -35,7 +35,7 @@ Sitio público de MH Finance Costa Rica en https://www.mhfinancecr.com/ (GitHub 
 - Campos: nombre*, qué desea hacer* (Vender/Alquilar), tipo* (Casa, Apartamento, Casa en condominio, Lote, Local comercial, Oficina, Bodega, Otro), zona*, moneda ($/₡) y precio (opcional; etiqueta «Alquiler mensual esperado» si es alquiler), disponibilidad (Ya está disponible / En 1 mes / En 2 o 3 meses / Más adelante).
 - Eventos GA: `abrir_solicitud_propietario` {pagina} y `solicitud_propietario` {operacion: venta|alquiler, tipo, canal: whatsapp|correo}. Sin datos personales.
 - El código vive en el armador fuera del repo (`blk_prop.html` + `propietario_patch.py`): si se reconstruye el inicio, conservarlo.
-- **Formato FIJO del mensaje** (lo leerá MH Gestión; no cambiarlo sin actualizar Gestión). Solo símbolos BMP (♦️ = U+2666 U+FE0F, ━ = U+2501): los emojis de 4 bytes se dañan en WhatsApp de Mac.
+- **Formato FIJO del mensaje** (lo leerá MH Gestión; no cambiarlo sin actualizar Gestión). Viñetas solo «•» (♦️ y los emojis llegan dañados en WhatsApp de Mac).
 ```
 *MH FINANCE COSTA RICA*
 _Solicitud de propietario_
@@ -43,12 +43,12 @@ _Solicitud de propietario_
 
 Hola Mario, quiero *{vender|alquilar}* mi propiedad. Le comparto los datos:
 
-♦️ *Nombre:* {nombre}
-♦️ *Operación:* {Venta|Alquiler}
-♦️ *Tipo:* {tipo}
-♦️ *Zona:* {zona}
-♦️ *Precio esperado:* {$|₡}{monto con puntos de miles}{« al mes» si es alquiler} | Por definir
-♦️ *Disponible:* {opción}
+• *Nombre:* {nombre}
+• *Operación:* {Venta|Alquiler}
+• *Tipo:* {tipo}
+• *Zona:* {zona}
+• *Precio esperado:* {$|₡}{monto con puntos de miles}{« al mes» si es alquiler} | Por definir
+• *Disponible:* {opción}
 
 ━━━━━━━━━━━━━━━
 _Enviado desde www.mhfinancecr.com_
