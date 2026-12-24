@@ -1,4 +1,4 @@
-# Lluvia de muebles: prepara la MUESTRA de las propiedades vacías; el video de la página solo la usa si Mario la aprobó en MH Portadas (muebles.json). Explicación en el CLAUDE.md de mh-portadas («Lluvia de muebles»).
+# Lluvia de muebles: prepara la MUESTRA de las propiedades vacías; el video de la página solo la usa si Mario la aprobó en MH Portadas (muebles.json). Explicación en el CLAUDE.md de mh-portadas («Lluvia de muebles»). Hace solo las muestras que faltan.
 name: Lluvia de muebles
 on:
   push:
