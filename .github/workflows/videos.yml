@@ -3,7 +3,7 @@ name: Videos de las fichas
 on:
   push:
     branches: [main]
-    paths: ['propiedades.json', '.github/workflows/videos.yml']
+    paths: ['propiedades.json', '*/video/recorrido.json', '.github/workflows/videos.yml']
   schedule:
     - cron: '40 9 * * *' # 3:40 a. m. de Costa Rica: repaso por si algo quedó pendiente
   workflow_dispatch:
