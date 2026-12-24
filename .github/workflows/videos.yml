@@ -1,0 +1,33 @@
+# Hace solo el video de cada ficha y lo pone de primero en ella. Explicación en CLAUDE.md («Video de cada ficha»).
+name: Videos de las fichas
+on:
+  push:
+    branches: [main]
+    paths: ['propiedades.json', '.github/workflows/videos.yml']
+  schedule:
+    - cron: '40 9 * * *' # 3:40 a. m. de Costa Rica: repaso por si algo quedó pendiente
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: videos
+  cancel-in-progress: false
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: fichas }
+      - uses: actions/checkout@v4
+        with: { repository: mhfinancecr/mh-portadas, path: portadas, persist-credentials: false }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q playwright && python -m playwright install --with-deps chromium-headless-shell
+      - run: |
+          git -C fichas config user.name 'MH Portadas (videos)'
+          git -C fichas config user.email 'actions@users.noreply.github.com'
+          python portadas/video/video.py fichas
+        env:
+          GH_TOKEN: ${{ github.token }}

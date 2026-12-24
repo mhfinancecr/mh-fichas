@@ -65,3 +65,9 @@ _Enviado desde_ https://www.mhfinancecr.com/{vender|alquilar}/
 - Datos para Google (schema.org, JSON-LD): en cada ficha activa «Con mis datos» justo después del `canonical` (lo genera `MHWEB.ldFicha` de MH Portadas) y en el inicio (`ldNegocio` + sitio). Nunca en las `-c`. Sin dirección de Mario. No poner ahí las opiniones (Google no lo permite para el propio negocio).
 - `opiniones.json` = `{v:1,actualizado,items:[{id,nombre,rol,zona,fecha:'AAAA-MM',texto}]}`: lo escribe MH Portadas (Ajustes → Opiniones de clientes). Sección `#opiniones` del inicio, antes de «Sobre mí»; sin opiniones no aparece. **Solo reales y con permiso del cliente; nunca inventar ejemplos.**
 - `slug/visita/` (desde 24 dic 2026): vista previa del mensaje de «Solicitar visita» / «Agendar visita» con la foto de esa propiedad. La publica y la borra MH Portadas junto con la ficha.
+
+## Video de cada ficha (desde 24 dic 2026)
+- `.github/workflows/videos.yml` corre cuando cambia `propiedades.json` (publicar, cambiar o cerrar una propiedad), cada madrugada y a mano («Run workflow»). Usa `video/video.py` de mh-portadas: hace el video que falta o cambió, lo pone de primero en la ficha y quita los de propiedades que ya no están.
+- Archivos: `slug/video/{video.mp4,portada.jpg,og.jpg}` y `videos.json` (`{v:1,items:{slug:{k,t,d,p}}}`; lo lee MH Portadas al publicar). No editarlos a mano. En las fichas, el bloque va entre `<!--mhv-->` y `<!--/mhv-->`.
+- Lo que sube el flujo no actualiza GitHub Pages solo: `video.py` lo pide (`pages/builds`).
+- Solo datos públicos. Las `-c` no llevan video (muestra el teléfono de Mario).
