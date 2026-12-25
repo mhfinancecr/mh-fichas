@@ -27,6 +27,7 @@ Sitio público de MH Finance Costa Rica en https://www.mhfinancecr.com/ (GitHub 
 
 ## Google Analytics
 - El inicio y el catálogo llevan al principio del `<head>` Google Analytics 4 `G-7HG6DTGF34` (gtag.js, sin Tag Manager, desde 17 dic 2026) con los eventos `clic_whatsapp`, `clic_correo` y `clic_llamada` (mismo bloque `GA_TAG` de MH Portadas). Si se reconstruyen esas páginas, conservarlo. Las fichas `-c` no llevan etiqueta.
+- `/no-contar/` (desde 25 dic 2026): al abrirla, ese navegador queda marcado (localStorage `mh_no_contar`) y Analytics no cuenta sus visitas; es para los aparatos de Mario. El trozo que lo revisa va justo antes de `gtag("js"…)` en todas las páginas con Analytics: conservarlo.
 
 ## Formulario para propietarios (inicio, desde 23 dic 2026)
 - Sección `#propietarios` del inicio: botón rojo «Quiero vender o alquilar mi propiedad» (`[data-pr]`) abre el formulario `#prm`/`#prf` (mismas clases `.svm/.svb/.sbt` que «Solicitar visita»: en celular sube desde abajo, en computadora centrado). Debajo, «Escribirme por WhatsApp» (translúcido) y «O escríbame a mario.herrera@mhfinancecr.com» (mailto). Si la dirección termina en `#propietario`, el formulario se abre solo.
