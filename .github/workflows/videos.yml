@@ -1,5 +1,5 @@
-# Hace solo el video de cada ficha, lo pone de primero en ella, y otro para historias y estados. Explicación en CLAUDE.md («Video de cada ficha»). El de historias sale con más calidad (CAL_REDES).
-name: Videos de las fichas
+# Primero deja nítidas las fotos nuevas (una sola vez, mismo nombre). Hace solo el video de cada ficha, lo pone de primero en ella, y otro para historias y estados. Explicación en CLAUDE.md («Video de cada ficha»). El de historias sale con más calidad (CAL_REDES).
+name: Fotos y videos de las fichas
 on:
   push:
     branches: [main]
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   videos:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
         with: { path: fichas }
@@ -24,7 +24,7 @@ jobs:
         with: { repository: mhfinancecr/mh-portadas, path: portadas, persist-credentials: false }
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q playwright && python -m playwright install --with-deps chromium-headless-shell
+          pip install -q playwright onnxruntime opencv-python-headless numpy && python -m playwright install --with-deps chromium-headless-shell
       - run: |
           git -C fichas config user.name 'MH Portadas (videos)'
           git -C fichas config user.email 'actions@users.noreply.github.com'
