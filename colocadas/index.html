@@ -13,7 +13,10 @@
     function parts(z){ var a=String(z||'').split(',').map(function(s){ return s.trim(); }).filter(Boolean); if(a.length>1&&PROV.test(a[a.length-1])) a.pop(); return a; }
     function zonaOf(p){ var a=parts(p.zona); var z=a.length?a[a.length-1]:''; return z.replace(/\s+(centro|norte|sur|este|oeste)$/i,'').trim(); }
     function locOf(p){ var a=String(p.zona||'').split(',').map(function(s){ return s.trim(); }).filter(Boolean); if(a.length>2&&PROV.test(a[a.length-1])) a.pop(); return a.join(', '); }
+    // Aviso que se pone y se quita solo: «Rebajado» 30 días, «Recién publicada» 15 (p.baja y p.desde los escribe MH Portadas en propiedades.json)
+    function aviso(p){ var d=function(x){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(x||''); return m?(Date.now()-new Date(+m[1],m[2]-1,+m[3]))/864e5:1e9; }, b=d(p.baja), n=d(p.desde), t=/rebaj|baj[oó] /i.test(p.etiqueta||''); return b>-1&&b<30?(t?'':'Rebajado'):n>-1&&n<15&&!t?'Recién publicada':''; }
     function card(p,sm){
+      var av=aviso(p);
       var hasHab=p.habitaciones!=null, f=[];
       if(!sm){
         // Un solo renglón: ícono y número (la palabra completa va en aria-label). Desde 10.000 m², el lote en hectáreas. Si el lote es el único dato, se escribe «Lote»
@@ -26,7 +29,7 @@
       }
       return '<a class="card'+(sm?' sm':'')+'" href="'+esc(p.url)+'">'
         +'<img class="cimg" src="'+esc(p.img)+'" alt="'+esc(p.titulo)+'" loading="lazy" decoding="async"><div class="cgr"></div>'
-        +'<div class="ctg"><span class="t-op">'+(p.tipo?esc(p.tipo)+' en ':'En ')+(p.op==='venta'?'venta':'alquiler')+'</span>'+(p.etiqueta&&!sm?'<span class="t-et">'+esc(p.etiqueta)+'</span>':'')+'</div>'
+        +'<div class="ctg"><span class="t-op">'+(p.tipo?esc(p.tipo)+' en ':'En ')+(p.op==='venta'?'venta':'alquiler')+'</span>'+(av?'<span class="t-et">'+av+'</span>':'')+(p.etiqueta&&!sm?'<span class="t-et">'+esc(p.etiqueta)+'</span>':'')+'</div>'
         +'<div class="cb"><p class="cp">'+esc(p.precioTexto||'Consultar')+'<span>'+(p.periodo==='mes'&&p.precioTexto?' / mes':'')+'</span></p><h3>'+esc(p.titulo)+'</h3>'+(sm?'':'<i class="rl"></i>')
         +(sm?'<p class="cl">'+esc(locOf(p))+'</p>':'<p class="cl">'+ic(I.pin,15,2).replace('</svg>','<circle cx="12" cy="9.5" r="2.5"/></svg>').replace('stroke="#FFFFFF"','stroke="#FF4D61"')+esc(locOf(p))+'</p>')
         +(f.length?'<div class="cf">'+f.map(function(x){ return '<span role="img" aria-label="'+x.t+'" title="'+x.t+'">'+x.h+'</span>'; }).join('')+'</div>':'')
