@@ -28,9 +28,9 @@
         if(p.lote>0) it(I.lote,(f.length?'':'Lote ')+sup(p.lote),'Lote '+m2(p.lote));
       }
       return '<a class="card'+(sm?' sm':'')+'" href="'+esc(p.url)+'">'
-        +'<img class="cimg" src="'+esc(p.img)+'" alt="'+esc(p.titulo)+'" loading="lazy" decoding="async"><div class="cgr"></div>'
+        +'<img class="cimg" src="'+esc(p.img)+'" alt="'+esc(p.nombre||p.titulo)+'" loading="lazy" decoding="async"><div class="cgr"></div>'
         +'<div class="ctg"><span class="t-op">'+(p.tipo?esc(p.tipo)+' en ':'En ')+(p.op==='venta'?'venta':'alquiler')+'</span>'+(av?'<span class="t-et">'+av+'</span>':'')+(p.etiqueta&&!sm?'<span class="t-et">'+esc(p.etiqueta)+'</span>':'')+'</div>'
-        +'<div class="cb"><p class="cp">'+esc(p.precioTexto||'Consultar')+'<span>'+(p.periodo==='mes'&&p.precioTexto?' / mes':'')+'</span></p><h3>'+esc(p.titulo)+'</h3>'+(sm?'':'<i class="rl"></i>')
+        +'<div class="cb"><p class="cp">'+esc(p.precioTexto||'Consultar')+'<span>'+(p.periodo==='mes'&&p.precioTexto?' / mes':'')+'</span></p><h3>'+esc(p.nombre||p.titulo)+'</h3>'+(sm?'':'<i class="rl"></i>')
         +(sm?'<p class="cl">'+esc(locOf(p))+'</p>':'<p class="cl">'+ic(I.pin,15,2).replace('</svg>','<circle cx="12" cy="9.5" r="2.5"/></svg>').replace('stroke="#FFFFFF"','stroke="#FF4D61"')+esc(locOf(p))+'</p>')
         +(f.length?'<div class="cf">'+f.map(function(x){ return '<span role="img" aria-label="'+x.t+'" title="'+x.t+'">'+x.h+'</span>'; }).join('')+'</div>':'')
         +'</div></a>';

@@ -29,9 +29,9 @@
         if(p.parqueos>0) f.push(ic(I.car,17)+n(p.parqueos,'parqueo','parqueos'));
       }
       return '<a class="card'+(sm?' sm':'')+'" href="'+esc(p.url)+'">'
-        +'<img class="cimg" src="'+esc(p.img)+'" alt="'+esc(p.titulo)+'" loading="lazy" decoding="async"><div class="cgr"></div>'
+        +'<img class="cimg" src="'+esc(p.img)+'" alt="'+esc(p.nombre||p.titulo)+'" loading="lazy" decoding="async"><div class="cgr"></div>'
         +'<div class="ctg"><span class="t-op">'+(p.op==='venta'?'En venta':'En alquiler')+'</span>'+(p.etiqueta&&!sm?'<span class="t-et">'+esc(p.etiqueta)+'</span>':'')+'</div>'
-        +'<div class="cb"><p class="cp">'+esc(p.precioTexto||'Consultar')+'<span>'+(p.periodo==='mes'&&p.precioTexto?' / mes':'')+'</span></p><h3>'+esc(p.titulo)+'</h3>'
+        +'<div class="cb"><p class="cp">'+esc(p.precioTexto||'Consultar')+'<span>'+(p.periodo==='mes'&&p.precioTexto?' / mes':'')+'</span></p><h3>'+esc(p.nombre||p.titulo)+'</h3>'
         +(sm?'<p class="cl">'+esc(locOf(p))+'</p>':'<p class="cl">'+ic(I.pin,15,2).replace('</svg>','<circle cx="12" cy="9.5" r="2.5"/></svg>').replace('stroke="#FFFFFF"','stroke="#FF4D61"')+esc(locOf(p))+'</p>')
         +(f.length?'<div class="cf">'+f.map(function(x){ return '<span>'+x+'</span>'; }).join('')+'</div>':'')
         +'</div></a>';
