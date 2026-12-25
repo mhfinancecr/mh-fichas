@@ -1,4 +1,4 @@
-# Primero deja nítidas las fotos nuevas (una sola vez, mismo nombre). Hace solo el video de cada ficha, lo pone de primero en ella, y otro para historias y estados. Explicación en CLAUDE.md («Video de cada ficha»). El de historias sale con más calidad (CAL_REDES). 25 dic 2026: logo 20 % más grande (DISENO 3, DISENO_REDES 5).
+# Primero deja nítidas las fotos nuevas (una sola vez, mismo nombre). Hace solo el video de cada ficha, lo pone de primero en ella, y otro para historias y estados. Explicación en CLAUDE.md («Video de cada ficha»). El de historias sale con más calidad (CAL_REDES). 25 dic 2026: logo 20 % más grande (DISENO 3, DISENO_REDES 5). Desde la 2.26 el de historias va a la rama «redes».
 name: Fotos y videos de las fichas
 on:
   push:
