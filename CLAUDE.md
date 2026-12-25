@@ -83,3 +83,7 @@ _Enviado desde_ https://www.mhfinancecr.com/{vender|alquilar}/
 
 ## Etiquetas automáticas (desde 24 dic 2026)
 - `propiedades.json` lleva `desde` y `baja` (los escribe MH Portadas): «Recién publicada» 7 días y «Rebajado» 30. Explicación en el CLAUDE.md de mh-portadas.
+
+## Distribución o plano (desde 24 dic 2026)
+- Botón «Ver distribución» en la ficha y en su `-c`, entre `<!--mhp-->` y `<!--/mhp-->` (lo pone `MHWEB.ponPlano` de MH Portadas). El dibujo es `slug/plano-<sello>.{svg|webp|jpg}`; `planos.json` = `{v:1,items:{slug:{f,n}}}` dice cuál es y su nota. No editarlos a mano: los maneja la app.
+- `planos/lista.json` + `planos/cipreses/*.svg`: dibujos listos por condominio para escoger por número en la app (`{v:1,grupos:[{busca,nombre,n,items:[{id,f,patio?}]}]}`). Cipreses: 1=5, 2=6, 3=7, 4=8 (mismo dibujo; los otros son espejo). Medidas de dormitorios sin clóset, dadas por Mario. Nunca publicar el plano original del condominio ni el número de apartamento.

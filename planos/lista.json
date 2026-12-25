@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "grupos": [
+  {
+   "busca": "cipreses",
+   "nombre": "Cipreses de Granadilla",
+   "n": "La línea punteada marca el espacio libre del dormitorio, sin el clóset.",
+   "items": [
+    {
+     "id": "1",
+     "f": "planos/cipreses/1-5.svg"
+    },
+    {
+     "id": "2",
+     "f": "planos/cipreses/2-6.svg",
+     "patio": "planos/cipreses/2-6-patio.svg"
+    },
+    {
+     "id": "3",
+     "f": "planos/cipreses/3-7.svg",
+     "patio": "planos/cipreses/3-7-patio.svg"
+    },
+    {
+     "id": "4",
+     "f": "planos/cipreses/4-8.svg"
+    },
+    {
+     "id": "5",
+     "f": "planos/cipreses/1-5.svg"
+    },
+    {
+     "id": "6",
+     "f": "planos/cipreses/2-6.svg",
+     "patio": "planos/cipreses/2-6-patio.svg"
+    },
+    {
+     "id": "7",
+     "f": "planos/cipreses/3-7.svg",
+     "patio": "planos/cipreses/3-7-patio.svg"
+    },
+    {
+     "id": "8",
+     "f": "planos/cipreses/4-8.svg"
+    }
+   ]
+  }
+ ]
+}
