@@ -82,4 +82,4 @@ _Enviado desde_ https://www.mhfinancecr.com/{vender|alquilar}/
 - `enlaces/` (desde 24 dic 2026): dirección para compartir el Linktree; solo da la vista previa (`portada.jpg`) y lleva a mhfinancecr.github.io/qr/. Se creó porque WhatsApp seguía mostrando la imagen vieja de la otra dirección. Los QR impresos no cambian.
 
 ## Etiquetas automáticas (desde 24 dic 2026)
-- `propiedades.json` lleva `desde` y `baja` (los escribe MH Portadas): «Recién publicada» 15 días y «Rebajado» 30. Explicación en el CLAUDE.md de mh-portadas.
+- `propiedades.json` lleva `desde` y `baja` (los escribe MH Portadas): «Recién publicada» 7 días y «Rebajado» 30. Explicación en el CLAUDE.md de mh-portadas.
