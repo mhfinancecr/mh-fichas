@@ -64,13 +64,32 @@ _Enviado desde_ https://www.mhfinancecr.com/{vender|alquilar}/
 - Catálogo: filtros «Habitaciones» (`?hab=1..5`) y «Precio máximo» (`?max=` en USD; lista `TOP` por operación, con el equivalente en colones según `TC`; siempre activa: con «Todas» sale en dos grupos y al escoger un precio se marca sola la operación). «Quitar filtros» (`#f-lim`). La lista de precios del buscador del inicio es la misma.
 - Datos para Google (schema.org, JSON-LD): en cada ficha activa «Con mis datos» justo después del `canonical` (lo genera `MHWEB.ldFicha` de MH Portadas) y en el inicio (`ldNegocio` + sitio). Nunca en las `-c`. Sin dirección de Mario. No poner ahí las opiniones (Google no lo permite para el propio negocio).
 - `opiniones.json` = `{v:1,actualizado,items:[{id,nombre,rol,zona,fecha:'AAAA-MM',texto}]}`: lo escribe MH Portadas (Ajustes → Opiniones de clientes). Sección `#opiniones` del inicio, antes de «Sobre mí»; sin opiniones no aparece. **Solo reales y con permiso del cliente; nunca inventar ejemplos.**
+- `opinion/` (desde 25 dic 2026): formulario para que el cliente deje su opinión. **No publica ni guarda nada**: abre WhatsApp con el formato fijo de abajo, y Mario la revisa y la publica desde MH Portadas («Pegar opinión recibida»). Si dice que no la publique, la app no la carga. Lleva `mh-estado` para no salir en el catálogo. Eventos GA: `abrir_opinion`, `opinion_enviada` {permiso}. No cambiar el formato sin actualizar `opLee` en MH Portadas.
+```
+*MH FINANCE COSTA RICA*
+_Opinión de cliente_
+━━━━━━━━━━━━━━━
+
+Hola Mario, le comparto mi opinión:
+
+• *Nombre:* {nombre}
+• *Qué hizo:* Compré una propiedad | Vendí mi propiedad | Alquilé mi propiedad a un inquilino | Encontré un alquiler
+• *Zona:* {zona, solo si la escribe}
+• *Permiso:* Sí, puede publicarla en su página con ese nombre | No, es solo para usted
+
+*MI OPINIÓN*
+{texto en un solo párrafo, hasta 400 letras}
+
+━━━━━━━━━━━━━━━
+_Enviado desde_ https://www.mhfinancecr.com/opinion/
+```
 - `slug/visita/` (desde 24 dic 2026): vista previa del mensaje de «Solicitar visita» / «Agendar visita» con la foto de esa propiedad. La publica y la borra MH Portadas junto con la ficha.
 
 ## Video de cada ficha (desde 24 dic 2026)
 - `.github/workflows/videos.yml` corre cuando cambia `propiedades.json` (publicar, cambiar o cerrar una propiedad), cada madrugada y a mano («Run workflow»). Usa `video/video.py` de mh-portadas: hace el video que falta o cambió, lo pone de primero en la ficha y quita los de propiedades que ya no están.
 - Si existe `slug/video/recorrido.json` (lo sube Mario desde MH Portadas junto con `recorrido.mp4`/`.webm`), el video se arma con ese recorrido en vez de las fotos. No borrarlos: hacen falta para rehacerlo si cambia el precio.
 - Archivos: `slug/video/{video.mp4,portada.jpg}` y `videos.json` (`{v:1,items:{slug:{k,t,d,p}}}`; lo lee MH Portadas al publicar). No editarlos a mano. En las fichas, el bloque va entre `<!--mhv-->` y `<!--/mhv-->`.
-- `slug/video/redes.mp4` (con `rk` y `rt` en `videos.json`): el de historias y estados, solo para que Mario lo descargue desde la app; no sale en la página.
+- El de historias y estados **no está en la página** (desde 25 dic 2026, para no llegar al límite de 1 GB): vive en la rama `redes` de este repositorio, `<slug>.<sello>.mp4`, y `videos.json` lo anota en `rb` (con `rk` y `rt`). Lo sube y lo limpia `video.py`; la rama no tiene historial. No borrarla ni juntarla con `main`.
 - Tarda cerca de 1 minuto por video, más 1 o 2 de preparación. `video.py` además pide la actualización de GitHub Pages por si no arranca sola. Cada video pesa de 6 a 16 MB: si el sitio se acerca a 1 GB (límite de GitHub Pages), subir `-crf` en `video.py`.
 - Solo datos públicos. Las `-c` no llevan video (muestra el teléfono de Mario).
 
