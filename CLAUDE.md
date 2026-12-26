@@ -110,3 +110,6 @@ _Enviado desde_ https://www.mhfinancecr.com/opinion/
 
 ## Sección nueva de las fichas (desde 25 dic 2026)
 - Condiciones, «Cómo se paga el ingreso», «Tome en cuenta», amenidades y «La zona» las arma `MHWEB.CX` de MH Portadas (explicación en su CLAUDE.md). `slug/zona-<sello>.jpg` es solo la zona aproximada. Nunca poner aquí coordenadas, dirección exacta ni notas privadas. `<script id="mh-texto">` guarda el texto original para recuperar la propiedad en la app: no quitarlo.
+
+## Imágenes de la firma de correo (desde 25 dic 2026)
+- `img/firma/firma-{logo,instagram,facebook,whatsapp}.png`: las usa la firma de los correos de Mario (Gmail no muestra SVG ni imágenes `data:`). **No borrarlas, moverlas ni cambiarles el nombre**: se romperían también en los correos ya enviados. Aquí solo van las imágenes; el texto de la firma no se sube.
