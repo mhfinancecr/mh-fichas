@@ -114,3 +114,6 @@ _Enviado desde_ https://www.mhfinancecr.com/opinion/
 
 ## Imágenes de la firma de correo (desde 25 dic 2026)
 - `img/firma/firma-m4.png` y `firma-icq-{instagram,facebook,whatsapp}.png` (azul #1D1F3F, WhatsApp más pequeño; `firma-icr-*` = los mismos en rojo #B3132E; los íconos van en columna entre los datos y el logo: idea de Mario; las demás de esa carpeta son versiones anteriores): las usa la firma de los correos de Mario (Gmail no muestra SVG ni imágenes `data:`). **No borrarlas, moverlas ni cambiarles el nombre**: se romperían también en los correos ya enviados. Aquí solo van las imágenes; el texto de la firma no se sube.
+
+## Venta y alquiler a la vez (desde 27 dic 2026)
+- Un ítem de `propiedades.json` con `op:'venta'` puede traer `tambien:{op:'alquiler',precio,moneda,periodo:'mes',precioTexto}` (lo escribe MH Portadas). `RT.como` lo muestra como alquiler al filtrar «En alquiler» (catálogo) y en las destacadas de alquiler (inicio); `RT.card` agrega la píldora «También en alquiler · …». Si se reconstruyen las páginas, conservarlo (mismo código que `MHWEB` en MH Portadas).

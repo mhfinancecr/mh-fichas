@@ -78,7 +78,7 @@
   function render() {
     if (!all) return;
     var v = all.filter(function (p) { return p.op === 'venta' && p.precio != null; }).sort(function (a, b) { return M.usd(b) - M.usd(a); }).slice(0, 3);
-    var a = all.filter(function (p) { return p.op === 'alquiler' && p.precio != null; }).sort(function (x, y) { return (M.usd(y) - M.usd(x)) || String(y.actualizado || '').localeCompare(String(x.actualizado || '')); }).slice(0, 3);
+    var a = all.map(function (p) { return M.como(p, 'alquiler'); }).filter(function (p) { return p.op === 'alquiler' && p.precio != null; }).sort(function (x, y) { return (M.usd(y) - M.usd(x)) || String(y.actualizado || '').localeCompare(String(x.actualizado || '')); }).slice(0, 3);
     sel.style.display = a.length ? 'flex' : 'none';
     var d = (dest === 'venta' || !a.length) ? v : a;
     sel.querySelectorAll('button').forEach(function (b) { var on = b.getAttribute('data-d') === (d === v ? 'venta' : 'alquiler'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
@@ -120,6 +120,8 @@
     function locOf(p){ var a=String(p.zona||'').split(',').map(function(s){ return s.trim(); }).filter(Boolean); if(a.length>2&&PROV.test(a[a.length-1])) a.pop(); return a.join(', '); }
     // Aviso que se pone y se quita solo: «Rebajado» 30 días, «Recién publicada» 7 (p.baja y p.desde los escribe MH Portadas en propiedades.json)
     function aviso(p){ var d=function(x){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(x||''); return m?(Date.now()-new Date(+m[1],m[2]-1,+m[3]))/864e5:1e9; }, b=d(p.baja), n=d(p.desde), t=/rebaj|baj[oó] /i.test(p.etiqueta||''); return b>-1&&b<30?(t?'':'Rebajado'):n>-1&&n<7&&!t?'Recién publicada':''; }
+    // Venta y alquiler (2.34): al filtrar «En alquiler», la misma propiedad sale con el precio del alquiler y la línea «También en venta»
+    function como(p,op){ var t=p&&p.tambien; if(!t||op!==t.op||p.op===op) return p; var c={}; for(var k in p) c[k]=p[k]; c.op=t.op; c.precio=t.precio; c.moneda=t.moneda; c.periodo=t.periodo||null; c.precioTexto=t.precioTexto; c.baja=''; c.tambien={op:p.op,precio:p.precio,moneda:p.moneda,periodo:p.periodo||null,precioTexto:p.precioTexto}; return c; }
     function card(p,sm){
       var av=aviso(p);
       var hasHab=p.habitaciones!=null, f=[];
@@ -135,7 +137,7 @@
       return '<a class="card'+(sm?' sm':'')+'" href="'+esc(p.url)+'">'
         +'<img class="cimg" src="'+esc(p.img)+'" alt="'+esc(p.nombre||p.titulo)+'" loading="lazy" decoding="async"><div class="cgr"></div>'
         +'<div class="ctg"><span class="t-op">'+(p.tipo?esc(p.tipo)+' en ':'En ')+(p.op==='venta'?'venta':'alquiler')+'</span>'+(av?'<span class="t-et">'+av+'</span>':'')+(p.etiqueta&&!sm?'<span class="t-et">'+esc(p.etiqueta)+'</span>':'')+'</div>'
-        +'<div class="cb"><p class="cp">'+esc(p.precioTexto||'Consultar')+'<span>'+(p.periodo==='mes'&&p.precioTexto?' / mes':'')+'</span></p><h3>'+esc(p.nombre||p.titulo)+'</h3>'+(sm?'':'<i class="rl"></i>')
+        +'<div class="cb"><p class="cp">'+esc(p.precioTexto||'Consultar')+'<span>'+(p.periodo==='mes'&&p.precioTexto?' / mes':'')+'</span></p>'+(p.tambien&&p.tambien.precioTexto&&!sm?'<p style="margin:2px 0 6px"><span style="display:inline-block;font-size:13px;font-weight:700;color:#B3132E;background:#FFFFFF;border-radius:999px;padding:4px 11px">También en '+(p.tambien.op==='venta'?'venta':'alquiler')+' · '+esc(p.tambien.precioTexto)+(p.tambien.periodo==='mes'?' / mes':'')+'</span></p>':'')+'<h3>'+esc(p.nombre||p.titulo)+'</h3>'+(sm?'':'<i class="rl"></i>')
         +(sm?'<p class="cl">'+esc(locOf(p))+'</p>':'<p class="cl">'+ic(I.pin,15,2).replace('</svg>','<circle cx="12" cy="9.5" r="2.5"/></svg>').replace('stroke="#FFFFFF"','stroke="#FF4D61"')+esc(locOf(p))+'</p>')
         +(f.length?'<div class="cf">'+f.map(function(x){ return '<span role="img" aria-label="'+x.t+'" title="'+x.t+'">'+x.h+'</span>'; }).join('')+'</div>':'')
         +'</div></a>';
@@ -159,5 +161,5 @@
           return j; }).catch(function(){ return null; }); })).then(function(a){ return a.filter(Boolean); });
       });
     }
-    return { TC:TC, usd:usd, card:card, load:load, zonaOf:zonaOf, locOf:locOf, esc:esc };
+    return { TC:TC, usd:usd, card:card, como:como, load:load, zonaOf:zonaOf, locOf:locOf, esc:esc };
   });(function(){fetch("/colocadas.json?v="+Math.floor(Date.now()/300000)).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){var n=((j&&j.items)||[]).filter(function(p){return p&&p.slug&&p.img;}).length;if(n<4)return;var ac=/^\/colocadas\//.test(location.pathname);document.querySelectorAll(".hd-nav,.mmenu").forEach(function(v){var c=v.children[1];if(!c)return;var a=document.createElement("a");a.href="/colocadas/";a.textContent="Vendidas y alquiladas";if(v.className.indexOf("hd-nav")>=0){a.className="lk"+(ac?" on":"");v.style.whiteSpace="nowrap";v.style.gap=innerWidth<1180?"13px":innerWidth<1320?"18px":"24px";v.style.fontSize=innerWidth<1180?"12px":innerWidth<1320?"13px":"14px";var w=document.querySelector(".hd-cta a");if(w)w.style.whiteSpace="nowrap";}v.insertBefore(a,c.nextSibling);});}).catch(function(){});})();</script><script src="/busco.js" defer></script></body></html>
