@@ -117,3 +117,6 @@ _Enviado desde_ https://www.mhfinancecr.com/opinion/
 
 ## Venta y alquiler a la vez (desde 27 dic 2026)
 - Un ítem de `propiedades.json` con `op:'venta'` puede traer `tambien:{op:'alquiler',precio,moneda,periodo:'mes',precioTexto}` (lo escribe MH Portadas). `RT.como` lo muestra como alquiler al filtrar «En alquiler» (catálogo) y en las destacadas de alquiler (inicio); `RT.card` agrega la píldora «También en alquiler · …». Si se reconstruyen las páginas, conservarlo (mismo código que `MHWEB` en MH Portadas).
+
+## Enlaces cortos de las fichas (desde 28 dic 2026)
+- Carpetas de 4 números (`8913/`, `4459/`…): los últimos 4 del slug de cada ficha activa. Son páginas que solo llevan a la ficha (`location.replace`), con su propia vista previa (og) y `noindex`. `?f`, `?i` y `?w` agregan `utm_source=facebook|instagram|whatsapp&utm_medium=social` (los lee el resumen semanal). Las arma MH Portadas en cada publicación (`cortoFile`, dentro de `idxFiles`): no editarlas a mano. No llevan `mh-estado` ni `mh-data`.
