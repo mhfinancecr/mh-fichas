@@ -120,3 +120,10 @@ _Enviado desde_ https://www.mhfinancecr.com/opinion/
 
 ## Enlaces cortos de las fichas (desde 28 dic 2026)
 - Carpetas de 4 números (`8913/`, `4459/`…): los últimos 4 del slug de cada ficha activa. Son páginas que solo llevan a la ficha (`location.replace`), con su propia vista previa (og) y `noindex`. `?f`, `?i` y `?w` agregan `utm_source=facebook|instagram|whatsapp&utm_medium=social` (los lee el resumen semanal). Las arma MH Portadas en cada publicación (`cortoFile`, dentro de `idxFiles`): no editarlas a mano. No llevan `mh-estado` ni `mh-data`.
+
+## Logo (desde 30 dic 2026, aprobado por Mario y su diseñador)
+- Trazos nuevos en `LOGO_PATH` y `MHP` (`M` = la M con FINANCE, `H`, `WHITE` = M + espacio + H), con `viewBox="0 0 677 727"` y `translate(0,727) scale(0.1,-0.1)`. No redibujarlos, no quitarle las patas a la M ni redondear las puntas de la H.
+- Colores exactos: M y FINANCE `#21234C`, H `#6E1C1E`; en blanco, todo `#FFFFFF`. Nada dorado en el logo ni en los íconos.
+- El monograma va **siempre con FINANCE**. Única excepción: `favicon.svg` (pestaña del navegador).
+- Las fichas para corredores (`-c`) no llevan marca.
+- Imágenes para compartir con el logo nuevo (30 dic 2026): `og-inicio-4.jpg`, `og-propiedades-3.jpg`, `og-colocadas-2.jpg` y `portada-2.jpg` en `vender/`, `alquilar/`, `busco-comprar/`, `busco-alquilar/`, `opinion/` y `enlaces/`. Las anteriores se dejaron porque hay enlaces ya compartidos que las usan.
