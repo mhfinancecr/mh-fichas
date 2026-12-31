@@ -128,3 +128,10 @@ _Enviado desde_ https://www.mhfinancecr.com/opinion/
 - Las fichas para corredores (`-c`) no llevan marca.
 - Imágenes para compartir con el logo nuevo (30 dic 2026): `og-inicio-4.jpg`, `og-propiedades-3.jpg`, `og-colocadas-2.jpg` y `portada-2.jpg` en `vender/`, `alquilar/`, `busco-comprar/`, `busco-alquilar/`, `opinion/` y `enlaces/`. Las anteriores se dejaron porque hay enlaces ya compartidos que las usan.
 - `opinion/` (30 dic 2026): título «¿Cómo calificaría mi servicio como corredor?», pregunta «¿En qué le acompañé?» (las opciones y el formato del mensaje no cambian), permiso «¿Me autoriza a publicar su comentario en mi página web?». Imagen para compartir `opinion/portada-3.jpg`. `?vendio|compro|alquilo|inquilino` escoge la opción sola.
+
+## Página del QR del gafete (desde 31 dic 2026)
+- `gafete/01/` (index.html, foto.jpg, holograma.png): la abre el QR del reverso del gafete de Mario para que un guarda o un banco confirme quién es. **No enlazarla desde ninguna parte del sitio** (menú, inicio, catálogo, sitemap): decisión de Mario. Lleva `noindex` y `mh-estado`. Mismo estilo de la página y de las portadas de WhatsApp; el verde solo se usa en «Gafete vigente».
+- De la cédula de Mario, solo los últimos 4 números. Nunca el número completo: el repositorio es público.
+- Si se pierde o se reemplaza: copiar `gafete/no-vigente.html` encima de `gafete/01/index.html` y borrar su `foto.jpg` y `holograma.png`. El gafete nuevo va en `gafete/02/` con su propio QR (nunca repetir número).
+- Foto nueva: mismo nombre `foto.jpg` (900 px de ancho).
+- `gafete/portada.jpg`: vista previa del enlace, sin foto ni nombre de Mario.
