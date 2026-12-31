@@ -140,8 +140,9 @@ _Enviado desde_ https://www.mhfinancecr.com/opinion/
 - Sin botón de llamar (decisión de Mario, 31 dic 2026): el contacto es por WhatsApp.
 - Diseño nuevo (31 dic 2026, pedido por Mario): portada con la piscina como el inicio, nombre grande a la izquierda y tarjeta inclinada con la foto a la derecha (en celular, la foto arriba); franja blanca con WhatsApp / Correo / Enviármelo o compartirlo; cuatro tarjetas de datos y un cierre azul hacia propiedades y propietarios. Usa `/img/carrusel/01-piscina-*.webp`.
 
-## Holograma en «Sobre mí» (desde 31 dic 2026; aprobado por Mario)
-- `img/holograma.png` en la esquina inferior derecha de la tarjeta `#sobre` del inicio (el mismo del gafete), detrás del texto. Solo ahí: no repetirlo en fichas, catálogo ni portadas. Si se reconstruye el inicio, conservarlo.
+## «Sobre mí» sin holograma (31 dic 2026; decisión de Mario)
+- Se probó `img/holograma.png` en la tarjeta `#sobre` y fijo de fondo en toda la página: Mario **descartó los dos** (se veía cortado). No volver a ponerlo en el fondo de la página ni de una tarjeta completa.
+- Pendiente, cuando llegue su foto profesional: recuadro inclinado con la foto (como en la página del gafete), con el holograma pequeño solo en la esquina de ese recuadro. El nombre y el cargo van solo en el recuadro y se quitan de arriba, para no repetirlos.
 
 ## Imágenes para compartir con la piscina de fondo (desde 31 dic 2026; aprobado por Mario)
 - Todas llevan de fondo la primera foto del carrusel (`01-piscina`) con capa azul, franja roja en diagonal, logo horizontal y, a la derecha, un recuadro inclinado con el holograma. **Holograma solo en el recuadro, nunca en el fondo** (Mario: hacía ruido). Archivos: `portada-3.jpg` (enlaces, vender, alquilar, busco-*), `opinion/portada-4.jpg`, `og-inicio-5`, `og-propiedades-4`, `og-colocadas-3`. Contacto (`enlaces/`, Linktree) y `gafete/portada-2.jpg` llevan el gafete en miniatura con la foto de Mario: **si cambia la foto del gafete, rehacerlas con nombre nuevo**. `gafete/portada-no.jpg` (gafete no vigente) va sin foto ni nombre.
