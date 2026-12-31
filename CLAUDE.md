@@ -127,3 +127,4 @@ _Enviado desde_ https://www.mhfinancecr.com/opinion/
 - El monograma va **siempre con FINANCE**. Única excepción: `favicon.svg` (pestaña del navegador).
 - Las fichas para corredores (`-c`) no llevan marca.
 - Imágenes para compartir con el logo nuevo (30 dic 2026): `og-inicio-4.jpg`, `og-propiedades-3.jpg`, `og-colocadas-2.jpg` y `portada-2.jpg` en `vender/`, `alquilar/`, `busco-comprar/`, `busco-alquilar/`, `opinion/` y `enlaces/`. Las anteriores se dejaron porque hay enlaces ya compartidos que las usan.
+- `opinion/` (30 dic 2026): título «¿Cómo calificaría mi servicio como corredor?», pregunta «¿En qué le acompañé?» (las opciones y el formato del mensaje no cambian), permiso «¿Me autoriza a publicar su comentario en mi página web?». Imagen para compartir `opinion/portada-3.jpg`. `?vendio|compro|alquilo|inquilino` escoge la opción sola.
