@@ -137,7 +137,8 @@ _Enviado desde_ https://www.mhfinancecr.com/opinion/
 - `gafete/foto.jpg` (900 px de ancho; para cambiarla, mismo nombre), `holograma.png` y `portada-2.jpg` (vista previa del enlace, con el gafete en miniatura).
 
 - El estado va siempre como `<strong>Gafete vigente</strong>` / `<strong>Gafete no vigente</strong>`: MH Portadas busca ese texto exacto para confirmar el cambio.
-- Diseño nuevo (31 dic 2026, pedido por Mario): portada con la piscina como el inicio, nombre grande a la izquierda y tarjeta inclinada con la foto a la derecha (en celular, la foto arriba); franja blanca con Llamar / Correo / Enviármelo o compartirlo; cuatro tarjetas de datos y un cierre azul hacia propiedades y propietarios. Usa `/img/carrusel/01-piscina-*.webp`.
+- Sin botón de llamar (decisión de Mario, 31 dic 2026): el contacto es por WhatsApp.
+- Diseño nuevo (31 dic 2026, pedido por Mario): portada con la piscina como el inicio, nombre grande a la izquierda y tarjeta inclinada con la foto a la derecha (en celular, la foto arriba); franja blanca con WhatsApp / Correo / Enviármelo o compartirlo; cuatro tarjetas de datos y un cierre azul hacia propiedades y propietarios. Usa `/img/carrusel/01-piscina-*.webp`.
 
 ## Holograma en «Sobre mí» (desde 31 dic 2026; aprobado por Mario)
 - `img/holograma.png` en la esquina inferior derecha de la tarjeta `#sobre` del inicio (el mismo del gafete), detrás del texto. Solo ahí: no repetirlo en fichas, catálogo ni portadas. Si se reconstruye el inicio, conservarlo.
