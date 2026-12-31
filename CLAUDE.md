@@ -135,3 +135,6 @@ _Enviado desde_ https://www.mhfinancecr.com/opinion/
 - Las dos versiones: `gafete/vigente.txt` y `gafete/no-vigente.html`. **MH Portadas** (Ajustes → Mi gafete) copia una u otra encima de `gafete/01/index.html` y anota `gafete/estado.json` = `{v:1,items:{"01":{e:'vigente'|'perdido'|'cambiado',f:'AAAA-MM-DD'}}}`. Si se cambia el diseño, cambiar la versión y también `01/index.html` (si está vigente).
 - Cada gafete impreso nuevo lleva su número (`02`, `03`…) y su propio QR: nunca repetir un número, porque el perdido volvería a salir vigente.
 - `gafete/foto.jpg` (900 px de ancho; para cambiarla, mismo nombre), `holograma.png` y `portada.jpg` (vista previa del enlace, sin foto ni nombre de Mario).
+
+## Holograma en «Sobre mí» (desde 31 dic 2026; aprobado por Mario)
+- `img/holograma.png` en la esquina inferior derecha de la tarjeta `#sobre` del inicio (el mismo del gafete), detrás del texto. Solo ahí: no repetirlo en fichas, catálogo ni portadas. Si se reconstruye el inicio, conservarlo.
