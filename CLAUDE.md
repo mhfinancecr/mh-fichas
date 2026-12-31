@@ -130,8 +130,8 @@ _Enviado desde_ https://www.mhfinancecr.com/opinion/
 - `opinion/` (30 dic 2026): título «¿Cómo calificaría mi servicio como corredor?», pregunta «¿En qué le acompañé?» (las opciones y el formato del mensaje no cambian), permiso «¿Me autoriza a publicar su comentario en mi página web?». Imagen para compartir `opinion/portada-3.jpg`. `?vendio|compro|alquilo|inquilino` escoge la opción sola.
 
 ## Página del QR del gafete (desde 31 dic 2026)
-- `gafete/01/` (index.html, foto.jpg, holograma.png): la abre el QR del reverso del gafete de Mario para que un guarda o un banco confirme quién es. **No enlazarla desde ninguna parte del sitio** (menú, inicio, catálogo, sitemap): decisión de Mario. Lleva `noindex` y `mh-estado`. Mismo estilo de la página y de las portadas de WhatsApp; el verde solo se usa en «Gafete vigente».
-- De la cédula de Mario, solo los últimos 4 números. Nunca el número completo: el repositorio es público.
-- Si se pierde o se reemplaza: copiar `gafete/no-vigente.html` encima de `gafete/01/index.html` y borrar su `foto.jpg` y `holograma.png`. El gafete nuevo va en `gafete/02/` con su propio QR (nunca repetir número).
-- Foto nueva: mismo nombre `foto.jpg` (900 px de ancho).
-- `gafete/portada.jpg`: vista previa del enlace, sin foto ni nombre de Mario.
+- `gafete/01/index.html`: la abre el QR del reverso del gafete de Mario para que un guarda o un banco confirme quién es. **No enlazarla desde ninguna parte del sitio** (menú, inicio, catálogo, sitemap): decisión de Mario. Lleva `noindex` y `mh-estado`. Mismo estilo de la página y de las portadas de WhatsApp; el verde solo se usa en «Gafete vigente».
+- La cédula personal de Mario **no va** (ni parcial): decisión suya. La cédula jurídica sí.
+- Las dos versiones: `gafete/vigente.txt` y `gafete/no-vigente.html`. **MH Portadas** (Ajustes → Mi gafete) copia una u otra encima de `gafete/01/index.html` y anota `gafete/estado.json` = `{v:1,items:{"01":{e:'vigente'|'perdido'|'cambiado',f:'AAAA-MM-DD'}}}`. Si se cambia el diseño, cambiar la versión y también `01/index.html` (si está vigente).
+- Cada gafete impreso nuevo lleva su número (`02`, `03`…) y su propio QR: nunca repetir un número, porque el perdido volvería a salir vigente.
+- `gafete/foto.jpg` (900 px de ancho; para cambiarla, mismo nombre), `holograma.png` y `portada.jpg` (vista previa del enlace, sin foto ni nombre de Mario).
