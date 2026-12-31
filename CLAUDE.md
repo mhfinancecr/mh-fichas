@@ -134,7 +134,12 @@ _Enviado desde_ https://www.mhfinancecr.com/opinion/
 - La cédula personal de Mario **no va** (ni parcial): decisión suya. La cédula jurídica sí.
 - Las dos versiones: `gafete/vigente.txt` y `gafete/no-vigente.html`. **MH Portadas** (Ajustes → Mi gafete) copia una u otra encima de `gafete/01/index.html` y anota `gafete/estado.json` = `{v:1,items:{"01":{e:'vigente'|'perdido'|'cambiado',f:'AAAA-MM-DD'}}}`. Si se cambia el diseño, cambiar la versión y también `01/index.html` (si está vigente).
 - Cada gafete impreso nuevo lleva su número (`02`, `03`…) y su propio QR: nunca repetir un número, porque el perdido volvería a salir vigente.
-- `gafete/foto.jpg` (900 px de ancho; para cambiarla, mismo nombre), `holograma.png` y `portada.jpg` (vista previa del enlace, sin foto ni nombre de Mario).
+- `gafete/foto.jpg` (900 px de ancho; para cambiarla, mismo nombre), `holograma.png` y `portada-2.jpg` (vista previa del enlace, con el gafete en miniatura).
 
 ## Holograma en «Sobre mí» (desde 31 dic 2026; aprobado por Mario)
 - `img/holograma.png` en la esquina inferior derecha de la tarjeta `#sobre` del inicio (el mismo del gafete), detrás del texto. Solo ahí: no repetirlo en fichas, catálogo ni portadas. Si se reconstruye el inicio, conservarlo.
+
+## Imágenes para compartir con la piscina de fondo (desde 31 dic 2026; aprobado por Mario)
+- Todas llevan de fondo la primera foto del carrusel (`01-piscina`) con capa azul, franja roja en diagonal, logo horizontal y holograma; a la derecha, un recuadro inclinado. Archivos: `portada-3.jpg` (enlaces, vender, alquilar, busco-*), `opinion/portada-4.jpg`, `og-inicio-5`, `og-propiedades-4`, `og-colocadas-3`. Contacto (`enlaces/`, Linktree) y `gafete/portada-2.jpg` llevan el gafete en miniatura con la foto de Mario: **si cambia la foto del gafete, rehacerlas con nombre nuevo**. `gafete/portada-no.jpg` (gafete no vigente) va sin foto ni nombre.
+- `slug/visita/` y `colocada-*/`: las arma `coloCanvas` de MH Portadas con el mismo fondo. El `?v=2` en su `og:image` es para que WhatsApp no use la imagen vieja.
+- La imagen de cada ficha sigue siendo la foto de esa propiedad: no ponerle la piscina.
